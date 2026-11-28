@@ -229,6 +229,7 @@
           - com.calibre_ebook.calibre
           - com.dropbox.Client
           - com.getpostman.Postman
+          - com.github.reds.LogisimEvolution
           - com.google.AndroidStudio
           - com.jetbrains.DataGrip
           - com.jetbrains.IntelliJ-IDEA-Community
