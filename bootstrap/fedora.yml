@@ -254,16 +254,31 @@
           - us.zoom.Zoom
       when: not quick_setup
 
+    - name: Get latest AppImageLauncher release metadata
+      ansible.builtin.uri:
+        url: https://api.github.com/repos/TheAssassin/AppImageLauncher/releases/tags/continuous
+        return_content: true
+      register: appimagelauncher_release
+      when: not quick_setup
+
     - name: Download AppImageLauncher RPM
-      get_url:
-        url: "https://github.com/TheAssassin/AppImageLauncher/releases/download/continuous/appimagelauncher_3.0.0-beta-2-gha298.4daf93f_x86_64.rpm"
+      ansible.builtin.get_url:
+        url: >-
+          {{
+            (appimagelauncher_release.json.assets
+            | selectattr('name', 'search', 'x86_64\.rpm$')
+            | first).browser_download_url
+          }}
         dest: /tmp/appimagelauncher.rpm
+        mode: "0644"
+      when: not quick_setup
 
     - name: Install AppImageLauncher
-      dnf:
+      ansible.builtin.dnf:
         name: /tmp/appimagelauncher.rpm
         state: present
-        disable_gpg_check: yes
+        disable_gpg_check: true
+      when: not quick_setup
 
     - name: Clean up temporary RPM file
       file:
@@ -376,3 +391,6 @@
           ansible.builtin.shell: |
             gem install tmuxinator
             gem install rails
+
+        - name: Install terminal-browser
+          ansible.builtin.shell: curl -fsSL https://terminal-browser.sh/install | bash
