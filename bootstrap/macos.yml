@@ -343,3 +343,6 @@
     - name: Install Ruby Gems
       ansible.builtin.shell: |
         gem install rails
+
+    - name: Install terminal-browser
+      ansible.builtin.shell: curl -fsSL https://terminal-browser.sh/install | bash
