@@ -29,6 +29,7 @@
           - bzip2-devel
           - "@c-development"
           - clang
+          - clang-tools-extra
           - cloc
           - croc
           - "@development-tools"
