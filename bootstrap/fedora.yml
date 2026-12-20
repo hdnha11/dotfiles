@@ -35,6 +35,7 @@
           - "@development-tools"
           - dotnet-sdk-9.0
           - emacs
+          - entr
           - expat-devel
           - fastfetch
           - fd-find
